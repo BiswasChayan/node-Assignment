@@ -1,0 +1,73 @@
+{
+  "info": {
+    "name": "Tournament Registration & Leaderboard System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" }
+  ],
+  "item": [
+    {
+      "name": "Create Player",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/players",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Alice\",\n  \"email\": \"alice@example.com\",\n  \"country\": \"USA\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Create Tournament",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/tournaments",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Summer Cup\",\n  \"maxPlayers\": 8\n}"
+        }
+      }
+    },
+    {
+      "name": "Register Player",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/tournaments/1/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"playerId\": 1\n}"
+        }
+      }
+    },
+    {
+      "name": "Submit Score",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/tournaments/1/score",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"playerId\": 1,\n  \"score\": 42\n}"
+        }
+      }
+    },
+    {
+      "name": "Get Leaderboard",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/tournaments/1/leaderboard"
+      }
+    },
+    {
+      "name": "Get Player Rank",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/tournaments/1/player/1"
+      }
+    }
+  ]
+}
